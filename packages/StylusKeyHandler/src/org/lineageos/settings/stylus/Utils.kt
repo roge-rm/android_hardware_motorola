@@ -14,7 +14,6 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.provider.Settings
 import android.util.Log
-import java.io.File
 
 class Utils(private val context: Context) {
 
@@ -61,18 +60,6 @@ class Utils(private val context: Context) {
 
     companion object {
         private const val TAG = "Utils"
-
-        private const val STYLUS_MODE_PATH = "/sys/class/touchscreen/primary/stylus_mode"
-
-        // Passive pen mode in the touch driver. It rejects writes while the pen is in, and
-        // keeps the value across suspend, so this is only needed after a pull.
-        fun setStylusMode(enabled: Boolean) {
-            try {
-                File(STYLUS_MODE_PATH).writeText(if (enabled) "1" else "0")
-            } catch (e: Exception) {
-                Log.w(TAG, "Failed to write $STYLUS_MODE_PATH", e)
-            }
-        }
 
         // Vibration attributes
         val HARDWARE_FEEDBACK_VIBRATION_ATTRIBUTES =
